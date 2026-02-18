@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lección 7 – Sexualidad y Desarrollo | Ciencias Naturales 5°</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  :root {
+    --naranja: #db6015;
+    --amarillo: #f7be00;
+    --azul-oscuro: #244b5a;
+    --rojo: #993921;
+    --azul-claro: #f0f8ff;
+    --blanco: #ffffff;
+    --verde: #27ae60;
+    --morado: #7d5aa5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', Segoe UI, Tahoma, sans-serif;
+    background: #e8f4f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 10px;
+  }
+
+  .presentation { width: 100%; max-width: 820px; position: relative; }
+
+  .slide {
+    display: none;
+    background: var(--blanco);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(36,75,90,0.18);
+    min-height: 560px;
+    position: relative;
+    animation: fadeIn 0.4s ease;
+  }
+  .slide.active { display: flex; flex-direction: column; }
+
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  .slide-header {
+    background: linear-gradient(135deg, var(--azul-oscuro) 0%, #1a3a47 100%);
+    padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    color: white;
+  }
+  .slide-header .school { font-size: 12px; opacity: 0.75; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+  .slide-header .lesson-info { font-size: 12px; opacity: 0.75; font-weight: 600; }
+  .progress-dots { display: flex; gap: 5px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.3); transition: background 0.3s; }
+  .dot.active { background: var(--amarillo); }
+
+  .slide-body {
+    flex: 1; padding: 28px 32px;
+    display: flex; flex-direction: column;
+    justify-content: flex-start; gap: 14px;
+  }
+
+  .nav-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 20px;
+    background: var(--azul-claro);
+    border-top: 2px solid rgba(36,75,90,0.1);
+  }
+  .nav-btn {
+    background: var(--azul-oscuro); color: white; border: none;
+    border-radius: 50%; width: 48px; height: 48px; font-size: 22px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; box-shadow: 0 3px 10px rgba(36,75,90,0.3);
+  }
+  .nav-btn:hover { background: var(--naranja); transform: scale(1.1); }
+  .nav-btn:disabled { background: #ccc; cursor: not-allowed; transform: none; box-shadow: none; }
+  .slide-counter { font-size: 13px; color: var(--azul-oscuro); font-weight: 700; }
+
+  .section-label {
+    display: inline-block; background: var(--naranja); color: white;
+    font-size: 11px; font-weight: 800; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 4px;
+  }
+  .main-title { font-size: clamp(20px, 3.8vw, 30px); font-weight: 900; color: var(--azul-oscuro); line-height: 1.2; }
+  .subtitle { font-size: clamp(14px, 2.5vw, 17px); color: var(--naranja); font-weight: 700; }
+
+  /* COVER */
+  .cover-bg {
+    background: linear-gradient(160deg, #7d5aa5 0%, #244b5a 50%, #1a5c73 100%);
+    min-height: 0; flex: 1;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 40px 30px; color: white; gap: 16px;
+    position: relative; overflow: hidden;
+  }
+  .cover-bg::before {
+    content:''; position:absolute; top:-60px; right:-60px;
+    width:260px; height:260px; border-radius:50%; background:rgba(247,190,0,0.1);
+  }
+  .cover-bg::after {
+    content:''; position:absolute; bottom:-50px; left:-50px;
+    width:200px; height:200px; border-radius:50%; background:rgba(219,96,21,0.12);
+  }
+  .cover-tag { background:var(--amarillo); color:var(--azul-oscuro); font-size:12px; font-weight:800; padding:5px 16px; border-radius:20px; letter-spacing:1px; text-transform:uppercase; z-index:1; }
+  .cover-emoji { font-size:72px; z-index:1; }
+  .cover-title { font-size:clamp(22px,4vw,34px); font-weight:900; line-height:1.2; z-index:1; }
+  .cover-sub { font-size:16px; opacity:0.85; z-index:1; }
+  .cover-msg { background:rgba(255,255,255,0.12); border-left:4px solid var(--amarillo); padding:12px 18px; border-radius:10px; font-size:14px; font-style:italic; z-index:1; max-width:420px; }
+
+  /* OBJ */
+  .obj-list { display:flex; flex-direction:column; gap:12px; }
+  .obj-item { display:flex; align-items:flex-start; gap:14px; background:var(--azul-claro); border-radius:12px; padding:14px 16px; border-left:5px solid var(--naranja); }
+  .obj-icon { font-size:26px; flex-shrink:0; }
+  .obj-text { font-size:15px; color:var(--azul-oscuro); font-weight:600; line-height:1.4; }
+
+  /* REFLECT */
+  .reflect-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .reflect-card { background:var(--azul-claro); border-radius:14px; padding:18px 16px; text-align:center; border:2px solid transparent; cursor:pointer; transition:all 0.25s; }
+  .reflect-card:hover { border-color:var(--naranja); transform:translateY(-3px); box-shadow:0 6px 20px rgba(219,96,21,0.2); }
+  .reflect-card .r-icon { font-size:30px; margin-bottom:8px; }
+  .reflect-card p { font-size:13px; font-weight:600; color:var(--azul-oscuro); }
+  .reflect-resp { display:none; background:var(--azul-claro); border-left:4px solid var(--naranja); border-radius:10px; padding:12px 16px; font-size:14px; font-weight:600; color:var(--azul-oscuro); }
+
+  /* VOCAB */
+  .vocab-cards { display:flex; flex-direction:column; gap:12px; }
+  .vocab-card { border-radius:14px; padding:14px 18px; border-left:6px solid var(--naranja); background:var(--azul-claro); display:flex; align-items:flex-start; gap:14px; }
+  .vocab-icon { font-size:28px; flex-shrink:0; margin-top:2px; }
+  .vocab-word { font-size:17px; font-weight:900; color:var(--naranja); }
+  .vocab-def { font-size:13px; color:var(--azul-oscuro); font-weight:500; line-height:1.4; margin-top:2px; }
+
+  /* CONTENT */
+  .content-list { display:flex; flex-direction:column; gap:10px; }
+  .content-row { display:flex; align-items:center; gap:14px; background:var(--azul-claro); border-radius:12px; padding:12px 16px; }
+  .content-row .badge { background:var(--naranja); color:white; font-weight:900; min-width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
+  .content-row .step-text { font-size:14px; color:var(--azul-oscuro); font-weight:600; line-height:1.4; }
+
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .col-card { background:var(--azul-claro); border-radius:14px; padding:16px 14px; border-top:5px solid var(--naranja); }
+  .col-card h4 { font-size:15px; font-weight:800; color:var(--azul-oscuro); margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+  .col-card ul { list-style:none; display:flex; flex-direction:column; gap:6px; }
+  .col-card ul li { font-size:13px; color:#333; font-weight:500; display:flex; align-items:flex-start; gap:6px; }
+  .col-card ul li::before { content:"✅"; font-size:12px; flex-shrink:0; margin-top:1px; }
+
+  /* EXPLORE */
+  .explore-container { display:flex; flex-direction:column; align-items:center; gap:12px; }
+  .explore-center { font-size:64px; }
+  .explore-items { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; width:100%; }
+  .explore-btn { background:var(--azul-claro); border:2px solid var(--azul-oscuro); border-radius:12px; padding:10px 6px; text-align:center; cursor:pointer; transition:all 0.25s; font-family:inherit; }
+  .explore-btn:hover,.explore-btn.active { background:var(--azul-oscuro); color:white; transform:scale(1.05); }
+  .explore-btn .e-icon { font-size:20px; display:block; margin-bottom:4px; }
+  .explore-btn .e-label { font-size:11px; font-weight:700; display:block; }
+  .explore-info { background:linear-gradient(135deg, var(--azul-oscuro), #1a5c73); color:white; border-radius:14px; padding:14px 18px; font-size:13px; font-weight:600; line-height:1.5; min-height:54px; transition:all 0.3s; width:100%; text-align:center; }
+
+  /* ACTIVITY */
+  .activity-title { font-size:15px; font-weight:800; color:var(--azul-oscuro); margin-bottom:10px; line-height:1.4; }
+  .options-list { display:flex; flex-direction:column; gap:9px; }
+  .option-btn { background:var(--azul-claro); border:2px solid #ddd; border-radius:12px; padding:12px 16px; text-align:left; cursor:pointer; font-family:inherit; font-size:13px; font-weight:600; color:var(--azul-oscuro); transition:all 0.2s; display:flex; align-items:center; gap:12px; }
+  .option-btn:hover:not(:disabled) { border-color:var(--naranja); background:#fff3eb; }
+  .option-btn.correct { border-color:#2ecc71; background:#eafaf1; color:#1a7a3a; }
+  .option-btn.wrong { border-color:var(--rojo); background:#fdf0ed; color:var(--rojo); }
+  .option-btn:disabled { cursor:not-allowed; }
+  .option-letter { width:26px; height:26px; border-radius:50%; background:var(--azul-oscuro); color:white; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; flex-shrink:0; }
+  .option-btn.correct .option-letter { background:#2ecc71; }
+  .option-btn.wrong .option-letter { background:var(--rojo); }
+  .feedback-box { border-radius:12px; padding:12px 16px; font-size:13px; font-weight:700; display:none; margin-top:8px; align-items:center; gap:10px; line-height:1.4; }
+  .feedback-box.show { display:flex; }
+  .feedback-box.success { background:#eafaf1; border:2px solid #2ecc71; color:#1a7a3a; }
+  .feedback-box.error { background:#fdf0ed; border:2px solid var(--rojo); color:var(--rojo); }
+  .retry-btn { background:var(--naranja); color:white; border:none; border-radius:10px; padding:8px 16px; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; margin-top:8px; transition:all 0.2s; }
+  .retry-btn:hover { background:var(--rojo); }
+
+  /* GAME – VF */
+  .vf-list { display:flex; flex-direction:column; gap:10px; }
+  .vf-item { background:var(--azul-claro); border-radius:14px; padding:14px 16px; }
+  .vf-q { font-size:14px; font-weight:700; color:var(--azul-oscuro); margin-bottom:8px; }
+  .vf-btns { display:flex; gap:8px; }
+  .vf-btn { flex:1; padding:9px 0; border:2px solid #ddd; border-radius:10px; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; transition:all 0.2s; }
+  .vf-btn:hover:not(:disabled) { border-color:var(--naranja); }
+  .vf-btn.correct { border-color:#2ecc71; background:#eafaf1; color:#1a7a3a; }
+  .vf-btn.wrong { border-color:var(--rojo); background:#fdf0ed; color:var(--rojo); }
+  .vf-feedback { font-size:12px; font-weight:600; margin-top:6px; display:none; }
+  .vf-feedback.show { display:block; }
+
+  /* APP */
+  .app-scenario { background:linear-gradient(135deg,#fff8e1,#fff3cd); border:2px solid var(--amarillo); border-radius:14px; padding:16px; margin-bottom:12px; }
+  .app-scenario .scenario-icon { font-size:32px; margin-bottom:6px; }
+  .app-scenario p { font-size:14px; font-weight:600; color:var(--azul-oscuro); line-height:1.5; }
+  .app-question { font-size:14px; font-weight:800; color:var(--azul-oscuro); margin-bottom:10px; }
+
+  /* META */
+  .meta-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .meta-card { background:var(--azul-claro); border-radius:14px; padding:18px 14px; text-align:center; cursor:pointer; border:3px solid transparent; transition:all 0.3s; }
+  .meta-card:hover { border-color:var(--naranja); transform:translateY(-4px); }
+  .meta-card.chosen { border-color:var(--naranja); background:#fff3eb; }
+  .meta-card .m-icon { font-size:34px; margin-bottom:8px; }
+  .meta-card p { font-size:12px; font-weight:700; color:var(--azul-oscuro); line-height:1.4; }
+  .meta-response { display:none; background:linear-gradient(135deg,var(--azul-oscuro),#1a5c73); color:white; border-radius:14px; padding:14px; text-align:center; font-size:13px; font-weight:600; line-height:1.5; }
+  .meta-response.show { display:block; }
+
+  /* CLOSING */
+  .closing-bg { background:linear-gradient(160deg, var(--morado) 0%, var(--azul-oscuro) 50%, #1a5c73 100%); min-height:0; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:40px 30px; color:white; gap:18px; }
+  .closing-bg .trophy { font-size:80px; animation:bounce 1s infinite alternate; }
+  @keyframes bounce { from{transform:scale(1);}to{transform:scale(1.08);} }
+  .closing-bg h2 { font-size:clamp(22px,4vw,32px); font-weight:900; }
+  .closing-bg p { font-size:15px; opacity:0.9; max-width:400px; line-height:1.5; }
+  .seal { background:rgba(255,255,255,0.15); border:3px solid rgba(255,255,255,0.5); border-radius:50%; width:90px; height:90px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:10px; font-weight:800; letter-spacing:1px; text-transform:uppercase; }
+  .seal span { font-size:26px; }
+
+  /* IMPORTANT NOTE */
+  .important-note { background:linear-gradient(135deg,#e8f4fd,#d5e8f7); border:2px solid var(--azul-oscuro); border-radius:14px; padding:14px 16px; display:flex; gap:12px; align-items:flex-start; }
+  .important-note .note-icon { font-size:24px; flex-shrink:0; }
+  .important-note .note-text { font-size:13px; font-weight:600; color:var(--azul-oscuro); line-height:1.5; }
+
+  @media(max-width:480px) {
+    .reflect-grid,.two-col,.meta-grid { grid-template-columns:1fr; }
+    .explore-items { grid-template-columns:1fr 1fr; }
+    .slide-body { padding:16px 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="presentation">
+
+  <!-- SLIDE 1: PORTADA -->
+  <div class="slide active" id="slide-1">
+    <div class="cover-bg">
+      <div class="cover-tag">📚 Ciencias Naturales · 5° Primaria · Lección 7</div>
+      <div class="cover-emoji">🌸</div>
+      <h1 class="cover-title">La Sexualidad como parte del Crecimiento y Desarrollo Humano</h1>
+      <p class="cover-sub">Conocerme, respetarme y crecer con confianza</p>
+      <div class="cover-msg">💜 "Crecer es un proceso natural y maravilloso. ¡Hoy aprenderemos sobre él de forma segura y respetuosa!"</div>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-btn" onclick="navigate(-1)" disabled>←</button>
+      <span class="slide-counter">1 / 13</span>
+      <button class="nav-btn" onclick="navigate(1)">→</button>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: NOTA IMPORTANTE -->
+  <div class="slide" id="slide-2">
+    <div class="slide-header">
+      <span class="school">🏫 Colegio Escolaris</span>
+      <div class="progress-dots" id="dots-2"></div>
+      <span class="lesson-info">Lección 7 · 5°</span>
+    </div>
+    <div class="slide-body">
+      <span class="section-label">💡 Antes de comenzar</span>
+      <h2 class="main-title">Un espacio seguro para aprender</h2>
+      <div class="important-note">
+        <div class="note-icon">🛡️</div>
+        <div class="note-text">Esta lección habla sobre el cuerpo humano, el crecimiento y la sexualidad de forma <strong>científica, respetuosa y natural</strong>. Todos los cambios que estudiaremos son normales y forman parte del desarrollo humano. Si tienes dudas, siempre puedes hablar con un adulto de confianza.</div>
+      </div>
+      <div class="obj-list">
+        <div class="obj-item">
+          <div class="obj-icon">🔬</div>
+          <div class="obj-text">Comprender que la <strong>sexualidad es una dimensión natural del ser humano</strong>, presente desde el nacimiento y que incluye aspectos físicos, emocionales y sociales.</div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-icon">💪</div>
+          <div class="obj-text">Identificar los <strong>cambios físicos y emocionales</strong> que ocurren durante la pubertad y la adolescencia.</div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-icon">❤️</div>
+          <div class="obj-text">Reconocer la importancia de <strong>respetar el cuerpo propio y el de los demás</strong>, y de establecer límites personales.</div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-btn" onclick="navigate(-1)">←</button>
+      <span class="slide-counter">2 / 13</span>
+      <button class="nav-btn" onclick="navigate(1)">→</button>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: CONOCIMIENTOS PREVIOS -->
+  <div class="slide" id="slide-3">
+    <div class="slide-header">
+      <span class="school">🏫 Colegio Escolaris</span>
+      <div class="progress-dots" id="dots-3"></div>
+      <span class="lesson-info">Lección 7 · 5°</span>
+    </div>
+    <div class="slide-body">
+      <span class="section-label">💭 Activo mis conocimientos</span>
+      <h2 class="main-title">¿Qué sé sobre el crecimiento?</h2>
+      <p style="font-size:13px;color:#555;font-weight:600;">Toca cada pregunta para reflexionar:</p>
+      <div class="reflect-grid">
+        <div class="reflect-card" onclick="showReflect(this,'Los humanos crecemos en etapas: bebé → niñez → adolescencia → adultez → vejez. En cada etapa nuestro cuerpo y mente cambian.')">
+          <div class="r-icon">📈</div>
+          <p>¿Cómo crecen los seres humanos a lo largo de su vida?</p>
+        </div>
+        <div class="reflect-card" onclick="showReflect(this,'Sí, cambiarás mucho. Tu cuerpo crecerá, cambiará de forma, y también experimentarás nuevas emociones. ¡Es completamente normal!')">
+          <div class="r-icon">🤔</div>
+          <p>¿Tu cuerpo seguirá cambiando en los próximos años?</p>
+        </div>
+        <div class="reflect-card" onclick="showReflect(this,'La pubertad es el período en que el cuerpo de niño o niña comienza a transformarse en cuerpo adulto. Es una etapa natural de todos los seres humanos.')">
+          <div class="r-icon">🌱</div>
+          <p>¿Has escuchado la palabra "pubertad"? ¿Qué crees que significa?</p>
+        </div>
+        <div class="reflect-card" onclick="showReflect(this,'Los cambios físicos en el cuerpo están controlados por hormonas: mensajeros químicos que envía el cerebro al cuerpo para que crezca y cambie.')">
+          <div class="r-icon">🧪</div>
+          <p>¿Por qué crees que ocurren los cambios en el cuerpo al crecer?</p>
+        </div>
+      </div>
+      <div class="reflect-resp" id="reflect-resp"></div>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-btn" onclick="navigate(-1)">←</button>
+      <span class="slide-counter">3 / 13</span>
+      <button class="nav-btn" onclick="navigate(1)">→</button>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: PALABRAS CLAVE -->
+  <div class="slide" id="slide-4">
+    <div class="slide-header">
+      <span class="school">🏫 Colegio Escolaris</span>
+      <div class="progress-dots" id="dots-4"></div>
+      <span class="lesson-info">Lección 7 · 5°</span>
+    </div>
+    <div class="slide-body">
+      <span class="section-label">📖 Palabras Clave</span>
+      <h2 class="main-title">Conceptos esenciales</h2>
+      <div class="vocab-cards">
+        <div class="vocab-card">
+          <div class="vocab-icon">🌸</div>
+          <div>
+            <div class="vocab-word">Sexualidad</div>
+            <div class="vocab-def">Dimensión humana que incluye el cuerpo, las emociones, la identidad y las relaciones con los demás. Es parte natural de todas las personas desde que nacen y abarca mucho más que la reproducción.</div>
+          </div>
+        </div>
+        <div class="vocab-card" style="border-color:var(--amarillo);">
+          <div class="vocab-icon">🔬</div>
+          <div>
+            <div class="vocab-word" style="color:var(--azul-oscuro);">Pubertad</div>
+            <div class="vocab-def">Etapa de desarrollo en la que el cuerpo de un niño o niña comienza a cambiar para convertirse en cuerpo adulto. Generalmente ocurre entre los 8 y 14 años y está controlada por hormonas.</div>
+          </div>
+        </div>
+        <div class="vocab-card" style="border-color:var(--verde);">
+          <div class="vocab-icon">💊</div>
+          <div>
+            <div class="vocab-word" style="color:var(--verde);">Hormonas</div>
+            <div class="vocab-def">Sustancias químicas producidas por el cuerpo que actúan como mensajeros. Controlan muchos procesos, incluyendo el crecimiento, el desarrollo y los cambios durante la pubertad.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-btn" onclick="navigate(-1)">←</button>
+      <span class="slide-counter">4 / 13</span>
+      <button class="nav-btn" onclick="navigate(1)">→</button>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: CONTENIDO – ¿QUÉ ES LA SEXUALIDAD? -->
+  <div class="slide" id="slide-5">
+    <div class="slide-header">
+      <span class="school">🏫 Colegio Escolaris</span>
+      <div class="progress-dots" id="dots-5"></div>
+      <span class="lesson-info">Lección 7 · 5°</span>
+    </div>
+    <div class="slide-body">
+      <span class="section-label">📚 Contenido</span>
+      <h2 class="main-title">¿Qué es la sexualidad humana?</h2>
+      <p style="font-size:14px;color:#555;font-weight:600;margin-bottom:4px;">La sexualidad es mucho más que solo el cuerpo. Incluye cuatro dimensiones:</p>
+      <div class="content-list">
+        <div class="content-row">
+          <div class="badge">🧬</div>
+          <div class="step-text"><strong>Biológica:</strong> Nuestro cuerpo, cómo está formado, cómo crece y cómo funciona. Los órganos y sistemas que nos permiten existir y reproducirnos.</div>
+        </div>
+        <div class="content-row">
+          <div class="badge">❤️</div>
+          <div class="step-text"><strong>Afectiva:</strong> Los sentimientos, el amor, la amistad, el cuidado hacia otros y las emociones que sentimos. Aprender a relacionarnos con respeto.</div>
+        </div>
+        <div class="content-row">
+          <div class="badge">🧠</div>
+          <div class="step-text"><strong>Psicológica:</strong> Cómo nos sentimos con nosotros mismos, nuestra identidad, cómo pensamos y percibimos el mundo que nos rodea.</div>
+        </div>
+        <div class="content-row">
+          <div class="badge">🌍</div>
+          <div class="step-text"><strong>Social y cultural:</strong> Las normas, valores y costumbres de la sociedad sobre el cuerpo, las relaciones y los roles de las personas.</div>
+        </div>
+      </div>
+      <div class="important-note" style="margin-top:4px;">
+        <div class="note-icon">💡</div>
+        <div class="note-text">La sexualidad es una parte <strong>natural y positiva</strong> del ser humano. Comprenderla nos ayuda a conocernos mejor y a relacionarnos con respeto.</div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-btn" onclick="navigate(-1)">←</button>
+      <span class="slide-counter">5 / 13</span>
+      <button class="nav-btn" onclick="navigate(1)">→</button>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: CONTENIDO – ETAPAS DEL DESARROLLO -->
+  <div class="slide" id="slide-6">
+    <div class="slide-header">
+      <span class="school">🏫 Colegio Escolaris</span>
+      <div class="progress-dots" id="dots-6"></div>
+      <span class="lesson-info">Lección 7 · 5°</span>
+    </div>
+    <div class="slide-body">
+      <span class="section-label">📚 Contenido</span>
+      <h2 class="main-title">Etapas del desarrollo humano</h2>
+      <div class="content-list">
+        <div class="content-row">
+          <div class="badge">👶</div>
+          <div class="step-text"><strong>Infancia (0–8 años):</strong> Crecimiento físico rápido. El niño o niña explora el mundo, aprende a hablar, caminar y socializar. Forma su identidad básica.</div>
+        </div>
+        <div class="content-row" style="border-left:4px solid var(--naranja);">
+          <div class="badge" style="background:var(--naranja);">🌱</div>
+          <div class="step-text"><strong>Pubertad (8–14 años):</strong> El cuerpo comienza a cambiar bajo la influencia de las hormonas. Es la puerta de entrada a la adolescencia. ¡Estamos en esta etapa!</div>
+        </div>
+        <div class="content-row">
+          <div class="badge">🧑</div>
+          <div class="step-text"><strong>Adolescencia (12–18 años):</strong> Continúan los cambios físicos. Surgen nuevas emociones, intereses y formas de pensar. Se busca la identidad propia.</div>
+        </div>
+        <div class="content-row">
+          <div class="badge">🧑‍💼</div>
+          <div class="step-text"><strong>Adultez (18+ años):</strong> El cuerpo alcanzó su madurez. La persona es independiente, establece relaciones y puede tomar sus propias decisiones.</div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-btn" onclick="navigate(-1)">←</button>
+      <span class="slide-counter">6 / 13</span>
+      <button class="nav-btn" onclick="navigate(1)">→</button>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: CONTENIDO – CAMBIOS EN LA PUBERTAD -->
+  <div class="slide" id="slide-7">
+    <div class="slide-header">
+      <span class="school">🏫 Colegio Escolaris</span>
+      <div class="progress-dots" id="dots-7"></div>
+      <span class="lesson-info">Lección 7 · 5°</span>
+    </div>
+    <div class="slide-body">
+      <span class="section-label">📚 Contenido</span>
+      <h2 class="main-title">Cambios durante la pubertad</h2>
+      <p style="font-size:13px;color:#555;font-weight:600;margin-bottom:4px;">Todos los cambios son <strong>normales, naturales</strong> y ocurren en momentos distintos para cada persona:</p>
+      <div class="two-col">
+        <div class="col-card">
+          <h4>🧬 Cambios físicos comunes</h4>
+          <ul>
+            <li>Crecimiento acelerado en estatura</li>
+            <li>Aparición de vello en el cuerpo</li>
+            <li>La piel puede volverse más grasa</li>
+            <li>Cambios en el olor del cuerpo (sudoración)</li>
+            <li>Desarrollo de características específicas según el sexo biológico</li>
+          </ul>
+        </div>
+        <div class="col-card" style="border-color:var(--morado);">
+          <h4 style="color:var(--morado);">🧠 Cambios emocionales</h4>
+          <ul>
+            <li>Emociones más intensas y cambiantes</li>
+            <li>Mayor interés por la propia identidad</li>
+            <li>Deseo de mayor independencia</li>
+            <li>Mayor importancia de los amigos</li>
+            <li>Inicio de nuevos intereses e inquietudes</li>
+          </ul>
+        </div>
+      </div>
+      <div class="important-note">
+        <div class="note-icon">⏰</div>
+        <div class="note-text">No todos los cambios ocurren al mismo tiempo ni en el mismo orden. Cada persona tiene su propio ritmo de desarrollo, ¡y eso es perfectamente normal!</div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-btn" onclick="navigate(-1)">←</button>
+      <span class="slide-counter">7 / 13</span>
+      <button class="nav-btn" onclick="navigate(1)">→</button>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: EXPLORACIÓN -->
+  <div class="slide" id="slide-8">
+    <div class="slide-header">
+      <span class="school">🏫 Colegio Escolaris</span>
+      <div class="progress-dots" id="dots-8"></div>
+      <span class="lesson-info">Lección 7 · 5°</span>
+    </div>
+    <div class="slide-body">
+      <span class="section-label">🔎 Exploración</span>
+      <h2 class="main-title">¡Haz clic para explorar!</h2>
+      <div class="explore-container">
+        <div class="explore-center">🌸</div>
+        <div class="explore-items">
+          <button class="explore-btn" onclick="showExplore(this,'🔬 HORMONAS: Durante la pubertad, las glándulas producen hormonas. En el cuerpo con características masculinas: testosterona. En el cuerpo con características femeninas: estrógeno y progesterona. Ambas son normales y necesarias.')">
+            <span class="e-icon">🧪</span><span class="e-label">Hormonas</span>
+          </button>
+          <button class="explore-btn" onclick="showExplore(this,'🧴 HIGIENE: Durante la pubertad es importante bañarse diariamente, usar desodorante y lavarse la cara. Los cambios hormonales hacen que el cuerpo sude más y la piel produzca más grasa.')">
+            <span class="e-icon">🛁</span><span class="e-label">Higiene</span>
+          </button>
+          <button class="explore-btn" onclick="showExplore(this,'😊 EMOCIONES: Es normal sentir alegría, tristeza, enojo o confusión en la pubertad. Las hormonas influyen en el estado de ánimo. Hablar con alguien de confianza siempre ayuda.')">
+            <span class="e-icon">😊</span><span class="e-label">Emociones</span>
+          </button>
+          <button class="explore-btn" onclick="showExplore(this,'👫 RELACIONES: Durante la adolescencia los amigos son muy importantes. Aprender a relacionarse con respeto, escuchar y comunicarse bien son habilidades clave para toda la vida.')">
+            <span class="e-icon">👫</span><span class="e-label">Relaciones</span>
+          </button>
+          <button class="explore-btn" onclick="showExplore(this,'🛡️ LÍMITES PERSONALES: Mi cuerpo me pertenece. Tengo el derecho de decidir quién me toca y cómo. Si algo me hace sentir incómodo/a, puedo decir NO y pedir ayuda a un adulto de confianza.')">
+            <span class="e-icon">🛡️</span><span class="e-label">Mis límites</span>
+          </button>
+          <button class="explore-btn" onclick="showExplore(this,'❓ DUDAS: Es completamente normal tener preguntas sobre el cuerpo y la sexualidad. Padres, tutores, médicos y maestros son personas de confianza con quienes puedes hablar.')">
+            <span class="e-icon">💬</span><span class="e-label">Mis dudas</span>
+          </button>
+        </div>
+        <div class="explore-info" id="explore-info">👆 Toca un tema para conocer más información</div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-btn" onclick="navigate(-1)">←</button>
+      <span class="slide-counter">8 / 13</span>
+      <button class="nav-btn" onclick="navigate(1)">→</button>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: ACTIVIDAD COMPRENSIÓN -->
+  <div class="slide" id="slide-9">
+    <div class="slide-header">
+      <span class="school">🏫 Colegio Escolaris</span>
+      <div class="progress-dots" id="dots-9"></div>
+      <span class="lesson-info">Lección 7 · 5°</span>
+    </div>
+    <div class="slide-body">
+      <span class="section-label">✅ Actividad de Comprensión</span>
+      <div class="activity-title">¿Cuál de las siguientes afirmaciones describe mejor la sexualidad humana?</div>
+      <div class="options-list" id="q1-opts">
+        <button class="option-btn" onclick="checkQ1(this,false)">
+          <span class="option-letter">A</span>La sexualidad es algo que solo existe en los adultos mayores de 18 años.
+        </button>
+        <button class="option-btn" onclick="checkQ1(this,false)">
+          <span class="option-letter">B</span>La sexualidad solo se refiere a los cambios físicos del cuerpo.
+        </button>
+        <button class="option-btn" onclick="checkQ1(this,true)">
+          <span class="option-letter">C</span>La sexualidad es una dimensión natural del ser humano que incluye aspectos físicos, emocionales, psicológicos y sociales.
+        </button>
+        <button class="option-btn" onclick="checkQ1(this,false)">
+          <span class="option-letter">D</span>La sexualidad es algo de lo que no se debe hablar porque es un tema privado.
+        </button>
+      </div>
+      <div class="feedback-box success" id="q1-ok">
+        ✅ ¡Excelente! La sexualidad es una dimensión amplia e integral del ser humano. Incluye nuestro cuerpo, emociones, cómo nos vemos a nosotros mismos y cómo nos relacionamos con otros.
+      </div>
+      <div class="feedback-box error" id="q1-err">
+        ❌ No es correcto. La sexualidad es mucho más que solo el cuerpo, y está presente en todas las etapas de la vida. Es natural y es importante entenderla. ¡Inténtalo de nuevo!
+      </div>
+      <button class="retry-btn" id="q1-retry" style="display:none;" onclick="retryQ1()">🔄 Intentar nuevamente</button>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-btn" onclick="navigate(-1)">←</button>
+      <span class="slide-counter">9 / 13</span>
+      <button class="nav-btn" onclick="navigate(1)">→</button>
+    </div>
+  </div>
+
+  <!-- SLIDE 10: JUEGO V/F -->
+  <div class="slide" id="slide-10">
+    <div class="slide-header">
+      <span class="school">🏫 Colegio Escolaris</span>
+      <div class="progress-dots" id="dots-10"></div>
+      <span class="lesson-info">Lección 7 · 5°</span>
+    </div>
+    <div class="slide-body">
+      <span class="section-label">🎮 Juego – Verdadero o Falso</span>
+      <h2 class="main-title">¿Lo sabes?</h2>
+      <div class="vf-list">
+        <div class="vf-item">
+          <div class="vf-q">1. La pubertad ocurre exactamente a la misma edad en todas las personas.</div>
+          <div class="vf-btns">
+            <button class="vf-btn" onclick="checkVF(this,'falso','vf1',true)">FALSO</button>
+            <button class="vf-btn" onclick="checkVF(this,'verdadero','vf1',false)">VERDADERO</button>
+          </div>
+          <div class="vf-feedback" id="vf1">❌ Es FALSO. Cada persona tiene su propio ritmo. La pubertad puede comenzar entre los 8 y los 14 años. ¡Eso es completamente normal!</div>
+        </div>
+        <div class="vf-item">
+          <div class="vf-q">2. Las hormonas son las responsables de los cambios que ocurren durante la pubertad.</div>
+          <div class="vf-btns">
+            <button class="vf-btn" onclick="checkVF(this,'verdadero','vf2',true)">VERDADERO</button>
+            <button class="vf-btn" onclick="checkVF(this,'falso','vf2',false)">FALSO</button>
+          </div>
+          <div class="vf-feedback" id="vf2">✅ ¡Correcto! Las hormonas son mensajeros químicos del cuerpo que activan todos los cambios de la pubertad.</div>
+        </div>
+        <div class="vf-item">
+          <div class="vf-q">3. Tengo derecho a decir NO si alguien toca mi cuerpo de una forma que me hace sentir incómodo/a.</div>
+          <div class="vf-btns">
+            <button class="vf-btn" onclick="checkVF(this,'verdadero','vf3',true)">VERDADERO</button>
+            <button class="vf-btn" onclick="checkVF(this,'falso','vf3',false)">FALSO</button>
+          </div>
+          <div class="vf-feedback" id="vf3">✅ ¡Absolutamente correcto! Mi cuerpo me pertenece. Siempre tengo el derecho de poner límites y pedir ayuda.</div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-btn" onclick="navigate(-1)">←</button>
+      <span class="slide-counter">10 / 13</span>
+      <button class="nav-btn" onclick="navigate(1)">→</button>
+    </div>
+  </div>
+
+  <!-- SLIDE 11: APLICACIÓN PRÁCTICA -->
+  <div class="slide" id="slide-11">
+    <div class="slide-header">
+      <span class="school">🏫 Colegio Escolaris</span>
+      <div class="progress-dots" id="dots-11"></div>
+      <span class="lesson-info">Lección 7 · 5°</span>
+    </div>
+    <div class="slide-body">
+      <span class="section-label">🌟 Aplicación Práctica</span>
+      <div class="app-scenario">
+        <div class="scenario-icon">🤝</div>
+        <p><strong>Situación:</strong> Andrés tiene 11 años. Sus amigos comenzaron a cambiar físicamente, pero él todavía no nota muchos cambios en su cuerpo. Se siente preocupado y piensa que algo está mal con él.</p>
+      </div>
+      <div class="app-question">¿Qué le dirías a Andrés sobre su situación?</div>
+      <div class="options-list" id="app-opts">
+        <button class="option-btn" onclick="checkApp(this,false)">
+          <span class="option-letter">A</span>Que debería preocuparse porque los cambios deberían ocurrir en todos al mismo tiempo.
+        </button>
+        <button class="option-btn" onclick="checkApp(this,true)">
+          <span class="option-letter">B</span>Que es completamente normal, porque cada persona tiene su propio ritmo de desarrollo y la pubertad puede comenzar en momentos distintos.
+        </button>
+        <button class="option-btn" onclick="checkApp(this,false)">
+          <span class="option-letter">C</span>Que debe hacer ejercicio intenso para acelerar los cambios.
+        </button>
+      </div>
+      <div class="feedback-box success" id="app-ok">✅ ¡Muy bien! Andrés está perfectamente bien. Cada persona se desarrolla a su ritmo. Algunos comienzan los cambios antes y otros después, y ambas situaciones son normales y saludables.</div>
+      <div class="feedback-box error" id="app-err">❌ No es la mejor respuesta. Recuerda que el desarrollo es individual y no existe un momento exacto ni igual para todos. ¡Inténtalo de nuevo!</div>
+      <button class="retry-btn" id="app-retry" style="display:none;" onclick="retryApp()">🔄 Intentar nuevamente</button>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-btn" onclick="navigate(-1)">←</button>
+      <span class="slide-counter">11 / 13</span>
+      <button class="nav-btn" onclick="navigate(1)">→</button>
+    </div>
+  </div>
+
+  <!-- SLIDE 12: METACOGNICIÓN -->
+  <div class="slide" id="slide-12">
+    <div class="slide-header">
+      <span class="school">🏫 Colegio Escolaris</span>
+      <div class="progress-dots" id="dots-12"></div>
+      <span class="lesson-info">Lección 7 · 5°</span>
+    </div>
+    <div class="slide-body">
+      <span class="section-label">🧠 Metacognición</span>
+      <h2 class="main-title">Reflexiono sobre mi aprendizaje</h2>
+      <p style="font-size:13px;color:#555;font-weight:600;">Toca la opción que mejor describe lo que aprendiste hoy:</p>
+      <div class="meta-grid">
+        <div class="meta-card" onclick="chooseMeta(this,'¡Excelente comprensión! 🌸 La sexualidad es, en efecto, mucho más que el cuerpo. Incluye nuestras emociones, identidad y relaciones. ¡Eso es educación integral!')">
+          <div class="m-icon">💡</div>
+          <p>Entendí que la sexualidad incluye el cuerpo, las emociones y las relaciones sociales</p>
+        </div>
+        <div class="meta-card" onclick="chooseMeta(this,'¡Muy bien! 🛡️ El derecho a la integridad del cuerpo es fundamental. Siempre puedes poner límites y pedir ayuda a un adulto de confianza.')">
+          <div class="m-icon">🛡️</div>
+          <p>Aprendí que tengo derecho a poner límites y a que mi cuerpo sea respetado siempre</p>
+        </div>
+        <div class="meta-card" onclick="chooseMeta(this,'¡Eso es muy importante! ⏰ El ritmo de desarrollo es diferente en cada persona. No hay una edad "correcta" y todos los ritmos son normales.')">
+          <div class="m-icon">⏰</div>
+          <p>Me di cuenta de que cada persona se desarrolla en su propio momento y ritmo</p>
+        </div>
+        <div class="meta-card" onclick="chooseMeta(this,'No te preocupes 💪 Puedes repasar las diapositivas. Recuerda también que puedes hablar con un adulto de confianza sobre tus dudas. ¡Aprender sobre esto es importante!')">
+          <div class="m-icon">🤔</div>
+          <p>Aún tengo dudas sobre algunos cambios del cuerpo y las emociones</p>
+        </div>
+      </div>
+      <div class="meta-response" id="meta-resp"></div>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-btn" onclick="navigate(-1)">←</button>
+      <span class="slide-counter">12 / 13</span>
+      <button class="nav-btn" onclick="navigate(1)">→</button>
+    </div>
+  </div>
+
+  <!-- SLIDE 13: CIERRE -->
+  <div class="slide" id="slide-13">
+    <div class="closing-bg">
+      <div class="trophy">🏆</div>
+      <h2>¡Felicitaciones!</h2>
+      <p>Completaste la Lección 7 sobre <strong>La Sexualidad como parte del Crecimiento y Desarrollo Humano</strong>. ¡Has dado un gran paso para conocerte mejor y relacionarte con respeto!</p>
+      <div class="seal">
+        <span>⭐</span>
+        ¡Bien hecho!
+      </div>
+      <p style="font-size:13px; background:rgba(255,255,255,0.15); border-radius:12px; padding:12px 18px; max-width:380px;">
+        🌸 Recuerda: Tu cuerpo te pertenece · Los cambios son naturales · Siempre puedes pedir ayuda
+      </p>
+    </div>
+    <div class="nav-bar" style="background:var(--morado);">
+      <button class="nav-btn" onclick="navigate(-1)" style="background:rgba(255,255,255,0.25);color:white;">←</button>
+      <span class="slide-counter" style="color:white;">13 / 13</span>
+      <button class="nav-btn" disabled style="background:rgba(255,255,255,0.15);">→</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const totalSlides = 13;
+  let currentSlide = 1;
+
+  function navigate(dir) {
+    const next = currentSlide + dir;
+    if (next < 1 || next > totalSlides) return;
+    document.getElementById('slide-' + currentSlide).classList.remove('active');
+    currentSlide = next;
+    document.getElementById('slide-' + currentSlide).classList.add('active');
+    updateDots();
+  }
+
+  function updateDots() {
+    for (let i = 2; i <= 12; i++) {
+      const el = document.getElementById('dots-' + i);
+      if (!el) continue;
+      el.innerHTML = '';
+      for (let j = 1; j <= totalSlides; j++) {
+        const d = document.createElement('div');
+        d.className = 'dot' + (j === currentSlide ? ' active' : '');
+        el.appendChild(d);
+      }
+    }
+  }
+
+  function showReflect(el, text) {
+    document.querySelectorAll('.reflect-card').forEach(c => c.style.borderColor = 'transparent');
+    el.style.borderColor = 'var(--naranja)';
+    const r = document.getElementById('reflect-resp');
+    r.textContent = text;
+    r.style.display = 'block';
+  }
+
+  function showExplore(btn, text) {
+    document.querySelectorAll('.explore-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('explore-info').textContent = text;
+  }
+
+  function checkQ1(btn, correct) {
+    document.querySelectorAll('#q1-opts .option-btn').forEach(o => o.disabled = true);
+    if (correct) {
+      btn.classList.add('correct');
+      document.getElementById('q1-ok').classList.add('show');
+      document.getElementById('q1-err').classList.remove('show');
+    } else {
+      btn.classList.add('wrong');
+      document.getElementById('q1-err').classList.add('show');
+      document.getElementById('q1-ok').classList.remove('show');
+      document.getElementById('q1-retry').style.display = 'block';
+    }
+  }
+  function retryQ1() {
+    document.querySelectorAll('#q1-opts .option-btn').forEach(o => { o.disabled = false; o.classList.remove('correct','wrong'); });
+    document.getElementById('q1-ok').classList.remove('show');
+    document.getElementById('q1-err').classList.remove('show');
+    document.getElementById('q1-retry').style.display = 'none';
+  }
+
+  function checkVF(btn, chosen, id, isCorrect) {
+    const parent = btn.closest('.vf-item');
+    parent.querySelectorAll('.vf-btn').forEach(b => b.disabled = true);
+    const fb = document.getElementById(id);
+    fb.classList.add('show');
+    if (isCorrect) {
+      btn.classList.add('correct');
+      fb.style.color = '#1a7a3a';
+    } else {
+      btn.classList.add('wrong');
+      fb.style.color = 'var(--rojo)';
+      // Allow retry
+      const retry = document.createElement('button');
+      retry.className = 'retry-btn';
+      retry.textContent = '🔄 Intentar de nuevo';
+      retry.style.marginTop = '6px';
+      retry.onclick = function() {
+        parent.querySelectorAll('.vf-btn').forEach(b => { b.disabled = false; b.classList.remove('correct','wrong'); });
+        fb.classList.remove('show');
+        retry.remove();
+      };
+      fb.after(retry);
+    }
+  }
+
+  function checkApp(btn, correct) {
+    document.querySelectorAll('#app-opts .option-btn').forEach(o => o.disabled = true);
+    if (correct) {
+      btn.classList.add('correct');
+      document.getElementById('app-ok').classList.add('show');
+      document.getElementById('app-err').classList.remove('show');
+    } else {
+      btn.classList.add('wrong');
+      document.getElementById('app-err').classList.add('show');
+      document.getElementById('app-ok').classList.remove('show');
+      document.getElementById('app-retry').style.display = 'block';
+    }
+  }
+  function retryApp() {
+    document.querySelectorAll('#app-opts .option-btn').forEach(o => { o.disabled = false; o.classList.remove('correct','wrong'); });
+    document.getElementById('app-ok').classList.remove('show');
+    document.getElementById('app-err').classList.remove('show');
+    document.getElementById('app-retry').style.display = 'none';
+  }
+
+  function chooseMeta(el, text) {
+    document.querySelectorAll('.meta-card').forEach(c => c.classList.remove('chosen'));
+    el.classList.add('chosen');
+    const r = document.getElementById('meta-resp');
+    r.textContent = text;
+    r.classList.add('show');
+  }
+
+  updateDots();
+</script>
+</body>
+</html>
